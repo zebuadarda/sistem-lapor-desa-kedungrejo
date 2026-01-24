@@ -106,7 +106,7 @@ const LegendControl = L.Control.extend({
             <input type="checkbox" id="chkDesaLain" checked> <span style="display:inline-block; width:10px; height:10px; background:#00d8f1; border:1px solid #00d8f1;"></span> Desa Lain<br>
             <hr style="margin:5px 0;">
             <strong>Kategori</strong><br>
-            <input type="checkbox" id="chkRusak" checked> <img src="${icons.rusak}" width="12"> Jalan Rusak<br>
+            <input type="checkbox" id="chkRusak" checked> <img src="${icons.rusak}" width="12"> Infrastruktur<br>
             <input type="checkbox" id="chkSampah" checked> <img src="${icons.sampah}" width="12"> Sampah<br>
             <input type="checkbox" id="chkIrigasi" checked> <img src="${icons.irigasi}" width="12"> Irigasi<br>
             <input type="checkbox" id="chkLainnya" checked> <img src="${icons.lainnya}" width="12"> Lainnya<br>
@@ -424,6 +424,7 @@ document.getElementById('inputGambar').onchange = (e) => {
 };
 
 start();
+
 
 
 
