@@ -287,8 +287,8 @@ async function prosesSelesaiAuth(id) {
         fIn.onchange = async (e) => {
             const file = e.target.files[0]; if (!file) return;
             const note = prompt("Catatan Penyelesaian:");
-            if (note === null) {
-                alert("Penyelesaian dibatalkan.");
+            if (note === null || note.trim() === "") {
+                alert("Penyelesaian dibatalkan");
                 return; // ⛔ STOP TOTAL
             }
             try {
@@ -422,3 +422,4 @@ document.getElementById('inputGambar').onchange = (e) => {
 };
 
 start();
+
