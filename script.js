@@ -68,7 +68,7 @@ const toggleBtn = document.getElementById('toggleBtn');
 if(toggleBtn && sidebar) {
     toggleBtn.onclick = () => {
         sidebar.classList.toggle('active');
-        toggleBtn.textContent = sidebar.classList.contains('active') ? '🡸' : '🡺';
+        toggleBtn.textContent = sidebar.classList.contains('active') ? '← ' : '→';
     };
 }
 
@@ -97,7 +97,7 @@ const LegendControl = L.Control.extend({
     onAdd: function() {
         const container = L.DomUtil.create('div', 'legend-container');
         const btn = L.DomUtil.create('button', 'toggle-legend', container);
-        btn.innerHTML = '🡸'; 
+        btn.innerHTML = '←'; 
         const content = L.DomUtil.create('div', 'legend-content', container);
         content.innerHTML = `
             <h4>Legenda</h4>
@@ -115,7 +115,7 @@ const LegendControl = L.Control.extend({
         L.DomEvent.on(btn, 'click', (e) => {
             L.DomEvent.stopPropagation(e);
             container.classList.toggle('active');
-            btn.innerHTML = container.classList.contains('active') ? '🡺' : '🡸';
+            btn.innerHTML = container.classList.contains('active') ? '→' : '← ';
         });
 
         content.querySelectorAll('input').forEach(chk => {
@@ -287,6 +287,10 @@ async function prosesSelesaiAuth(id) {
         fIn.onchange = async (e) => {
             const file = e.target.files[0]; if (!file) return;
             const note = prompt("Catatan Penyelesaian:");
+            if (note === null) {
+                alert("Penyelesaian dibatalkan.");
+                return; // ⛔ STOP TOTAL
+            }
             try {
                 const imgK = await kompres(file);
                 const path = `selesai_${id}_${Date.now()}.jpg`;
