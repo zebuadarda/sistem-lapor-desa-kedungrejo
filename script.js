@@ -286,10 +286,10 @@ async function prosesSelesaiAuth(id) {
         
         fIn.onchange = async (e) => {
             const file = e.target.files[0]; if (!file) return;
-            const note = prompt("Catatan Penyelesaian:");
-            if (note === null || note.trim() === "") {
-                alert("Penyelesaian dibatalkan");
-                return; // ⛔ STOP TOTAL
+            const note = prompt("Catatan Penyelesaian (Klik Cancel untuk Batal):");
+            // PERBAIKAN: Cek jika user menekan Cancel (note === null)
+            if (note === null) {
+                return; // Berhenti di sini, jangan upload, jangan update database
             }
             try {
                 const imgK = await kompres(file);
@@ -422,4 +422,5 @@ document.getElementById('inputGambar').onchange = (e) => {
 };
 
 start();
+
 
